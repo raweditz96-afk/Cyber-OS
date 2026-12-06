@@ -1,4 +1,3 @@
-
 import { dom, state, save, generateScenario, clearActiveMinigame } from "../core/state.js";
 import { sfx } from "../core/audio.js";
 import { print } from "../terminal/terminal.js";
