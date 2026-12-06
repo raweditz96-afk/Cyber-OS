@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080609">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="CYBER_OS v8.2 — a fictional cyber-operations simulator with tactical orbital radar triangulation.">
-<title>CYBER_OS // CYBERDECK v8.2</title>
+<meta name="description" content="CYBER_OS v8.7 — a fictional cyber-operations simulator with tactical orbital radar triangulation.">
+<title>CYBER_OS // CYBERDECK v8.7</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -44,7 +44,7 @@
     </div>
 
     <ul class="boot-checks" id="bootChecks">
-      <li data-step="0"><i>[..]</i> MOUNTING ENCRYPTED KERNEL v8.2</li>
+      <li data-step="0"><i>[..]</i> MOUNTING ENCRYPTED KERNEL v8.7</li>
       <li data-step="1"><i>[..]</i> SYNCING TOR ONION V3 RELAY</li>
       <li data-step="2"><i>[..]</i> CALIBRATING ORBITAL RADAR SCOPE</li>
       <li data-step="3"><i>[..]</i> ESTABLISHING BROKER UPLINK</li>
@@ -57,12 +57,43 @@
   </div>
 </div>
 
+<!-- OPERATIVE LOGIN / CALLSIGN MODAL -->
+<div class="login-overlay hidden" id="loginOverlay" role="dialog" aria-modal="true" aria-label="Operative Login">
+  <div class="login-card chamfer">
+    <div class="boot-top">
+      <div class="boot-brand">CYBER<span>_</span>OS // OPERATIVE LOGIN</div>
+      <span class="tag" id="loginRankTag">CLEARANCE: ROOKIE</span>
+    </div>
+    <p class="login-sub">Enter your operative callsign to initialize your encrypted cyberdeck dossier.</p>
+    <form id="loginForm" class="login-form">
+      <label class="login-label" for="loginNameInput">OPERATIVE CALLSIGN</label>
+      <div class="login-input-row">
+        <span class="prompt">&gt;_</span>
+        <input id="loginNameInput" type="text" maxlength="14" placeholder="E.G. ZERO_DAY" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+      </div>
+      <div class="login-err" id="loginErr" aria-live="polite"></div>
+      <div class="login-presets">
+        <span>QUICK CALLSIGNS:</span>
+        <button type="button" class="preset-chip" data-preset="ZERO_DAY">ZERO_DAY</button>
+        <button type="button" class="preset-chip" data-preset="PHANTOM">PHANTOM</button>
+        <button type="button" class="preset-chip" data-preset="VEX">VEX</button>
+        <button type="button" class="preset-chip" data-preset="KESTREL">KESTREL</button>
+      </div>
+      <div class="login-actions">
+        <button type="button" class="mini-toggle hidden" id="btnCancelLogin">CANCEL</button>
+        <button type="submit" class="boot-skip-btn login-submit">AUTHENTICATE &gt;_</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <header class="topbar">
   <div class="brand-wrap">
     <div class="brand">CYBER<span>_</span>OS</div>
-    <span class="os-ver">v8.2 COCKPIT</span>
+    <span class="os-ver">v8.7 COCKPIT</span>
   </div>
   <div class="top-controls">
+    <button type="button" class="mini-toggle" id="btnLoginTop" title="Operative Login / Change Callsign">LOGIN</button>
     <button type="button" class="mini-toggle" id="btnBootTop" title="Replay Boot Dashboard">BOOT</button>
     <button type="button" class="mini-toggle" id="btnSoundTop" title="Toggle Audio">SFX: ON</button>
     <button type="button" class="mini-toggle" id="btnCrtTop" title="Toggle CRT">CRT</button>
@@ -87,15 +118,15 @@
     <div class="hero-readouts" aria-hidden="true">
       <div><small>NETWORK</small><strong>ENCRYPTED</strong></div>
       <div><small>UPLINK</small><strong class="readout-green">STABLE</strong></div>
-      <div><small>BUILD</small><strong>V8.2.0</strong></div>
+      <div><small>BUILD</small><strong>V8.7.0</strong></div>
     </div>
     <div class="hero-corner hero-corner-tl"></div><div class="hero-corner hero-corner-br"></div>
   </section>
 
   <!-- COMPACT TELEMETRY STRIP -->
   <section class="hud-strip">
-    <div class="hud-cell chamfer">
-      <small>CALLSIGN // RANK</small>
+    <div class="hud-cell chamfer callsign-cell" id="callsignCell" title="Tap to change Operative Callsign">
+      <small>CALLSIGN // RANK ✎</small>
       <div class="hud-val"><span id="agentName">AGENT</span> <em id="rank">ROOKIE</em></div>
     </div>
     <div class="hud-cell chamfer">
@@ -117,12 +148,17 @@
     <!-- TAB 1: TERMINAL (PRIMARY) -->
     <section class="pane active" data-pane="terminal" id="paneTerminal">
       <div class="pane-frame chamfer">
-        <div class="pane-bar">
-          <span>&gt;_ ROOT_SHELL // <b id="activeJobBadge">STANDBY</b></span>
-          <span class="tag" id="deckTag">DECK LVL 0</span>
+        <div class="pane-bar shell-drag-bar" id="shellDragBar">
+          <span class="shell-title">&gt;_ ROOT_SHELL // <b id="activeJobBadge">STANDBY</b></span>
+          <div class="shell-bar-controls">
+            <span class="tag" id="deckTag">DECK LVL 0</span>
+            <button type="button" class="shell-win-btn" id="btnFloatShell" title="Float or Dock Shell">FLOAT</button>
+            <button type="button" class="shell-win-btn float-only" id="btnMinShell" title="Minimize Shell">_</button>
+            <button type="button" class="shell-win-btn float-only close-btn" id="btnCloseFloat" title="Close Floating Shell">×</button>
+          </div>
         </div>
         <div class="terminal" id="terminal" aria-live="polite">
-          <div class="terminal-title">CYBER_OS KERNEL v8.2 // ENCRYPTED SESSION</div>
+          <div class="terminal-title">CYBER_OS KERNEL v8.7 // ENCRYPTED SESSION</div>
         </div>
         <form id="commandForm" class="command-form">
           <label class="prompt" for="commandInput">&gt;_</label>
@@ -188,7 +224,7 @@
       <div class="pane-frame chamfer">
         <div class="pane-bar">
           <span>SPECIAL OPERATIONS // <b>CASE BOARD</b></span>
-          <span class="tag" id="opsTag">0/8 CLEARED</span>
+          <span class="tag" id="opsTag">0/12 CLEARED</span>
         </div>
         <div class="ops-case hidden" id="opsCase"></div>
         <div class="ops-board" id="opsBoard"></div>
@@ -218,6 +254,12 @@
     </section>
   </div>
 </main>
+
+<!-- FLOATING SHELL QUICK-LAUNCH FAB -->
+<button type="button" class="shell-fab" id="fabShell" title="Open Floating Terminal Shell" aria-label="Open Floating Terminal Shell">
+  <span class="fab-ico">&gt;_</span>
+  <span class="fab-lbl">SHELL</span>
+</button>
 
 <!-- CYBER-OS BOTTOM APP DOCK -->
 <nav class="os-dock" aria-label="Cyber-OS Modules">
